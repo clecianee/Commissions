@@ -1,0 +1,22 @@
+ body {
+    font-family: Arial, sans-serif;
+    background: #d6dfcd;
+    color: #03092c;
+    max-width: 600px;
+    margin: 3em auto;
+    padding: 2em;
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(34, 43, 39, 0.1);
+  }
+  h1 {
+    color: #023304;
+    text-align: center;
+  }
+  p {
+    font-size: 1.1em;
+    margin: 0.8em 0;
+  }
+  .highlight {
+    font-weight: bold;
+    color: #1a4d7a;
+  }

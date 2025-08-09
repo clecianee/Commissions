@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="author" content="Cleciane Oliveira Silva"/>
+    <link rel="stylesheet" href="css/style.css"/>
+    <title>Commissions</title>
+</head>
+
+<body>
+<script>
+  var username = prompt("Please enter your name:");
+  var subtotal = 0;
+  var input;
+  var saleAmount;
+
+  do {
+    input = prompt("Enter the sale amount or type 'Done' to finish this application:");
+    if (input !== null && input.toLowerCase() !== "done") {
+        saleAmount = Number(input);
+    if (!isNaN(saleAmount) && saleAmount >= 0) {
+        subtotal += saleAmount;
+    }
+    else {
+        alert("Invalid input. Please enter a positive number or 'Done'.");
+    }
+    }
+    } while (input !== null && input.toLowerCase() !== "done");
+
+  var commissionRate;
+//if sales amount is less or equal to 0 (0% commission)
+  if (subtotal <= 0) {
+    commissionRate = 0;
+//if sales amount is between 0.01 and 599.99 (5% comission)
+  } else if (subtotal >= 0.01 && subtotal <= 499.99) {
+    commissionRate = 0.05;
+//if sales amout is between 500 and 999.99 (10% comission)
+  } else if (subtotal >= 500 && subtotal <= 999.99) {
+    commissionRate = 0.10;
+//if sales amount is 1000 and over (15% comission)
+  } else {
+    commissionRate = 0.15;
+  }
+
+  var commission = subtotal * commissionRate;
+  var totalEarnings = subtotal + commission;
+
+//numbers are on currency and rate is in % format
+  var fmtCurrency = function(amount) {
+    return "$" + amount.toFixed(2);
+  };
+
+  var fmtPercent = function(rate) {
+    return (rate * 100).toFixed(2) + "%";
+  };
+
+//using only one output statement
+  document.write(
+//heading for the results after calculations
+    "<h1>Hello, " + (username) + ", Here is your Weekly Commission Report.</h1>" +
+//highlighting the numbers for easier reading of the results 
+    "<p>Your sales total is <span class='highlight'>" + fmtCurrency(subtotal) + "</span>, so your commission rate is <span class='highlight'>" + fmtPercent(commissionRate) + "</span></p>" +
+    "<p>Your total commission is <span class='highlight'>" + fmtCurrency(commission) + ".</span></p>" +
+    "<p>Your total earnings are <span class='highlight'>" + fmtCurrency(totalEarnings) + "</span></p>"
+  );
+</script>
+
+</body>
+</html>
